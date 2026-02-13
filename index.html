@@ -1,73 +1,162 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Will You Be My Valentine?</title>
+<title>Naman 💘 Shreya</title>
+
 <style>
 body {
-  background: #ffccd5;
+  margin: 0;
+  overflow: hidden;
   text-align: center;
   font-family: Arial, sans-serif;
-  margin-top: 100px;
-  overflow: hidden;
+  background: linear-gradient(-45deg, #ffccd5, #ff8fab, #ffc2d1, #ffe6f0);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
 }
 
 h1 {
-  font-size: 40px;
-  color: #d6336c;
+  color: #b30059;
+  margin-top: 120px;
+  font-size: 42px;
 }
 
 button {
   padding: 15px 30px;
   font-size: 18px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: none;
   cursor: pointer;
   position: absolute;
+  transition: 0.2s;
 }
 
 #yes {
   background-color: #ff4d6d;
   color: white;
-  left: 45%;
-  top: 55%;
+  left: 40%;
+  top: 60%;
 }
 
 #no {
-  background-color: gray;
+  background-color: #444;
   color: white;
   left: 55%;
-  top: 55%;
+  top: 60%;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 0.7; }
+  100% { transform: translateY(-100vh); opacity: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<h1>Hey Mister 😌💘</h1>
-<h1>Will You Be My Valentine?</h1>
+<h1>Naman 😌💘<br>Will You Be My Valentine?</h1>
 
-<button id="yes" onclick="yesClicked()">YES 💘</button>
+<button id="yes">YES 💘</button>
 <button id="no">NO 😒</button>
 
 <script>
+
 const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
 
 noBtn.addEventListener("mouseover", function() {
-  const x = Math.random() * window.innerWidth;
-  const y = Math.random() * window.innerHeight;
+  const x = Math.random() * (window.innerWidth - 100);
+  const y = Math.random() * (window.innerHeight - 100);
   noBtn.style.left = x + "px";
   noBtn.style.top = y + "px";
 });
 
-function yesClicked() {
+let clickCount = 0;
+
+yesBtn.addEventListener("click", function() {
+  clickCount++;
+
+  if(clickCount === 1) {
+    document.body.innerHTML = `
+    <h1 style="margin-top:200px;">
+    Naman 😌💘<br><br>
+    Did you just say YES?<br><br>
+    Come on... say it again properly.<br><br>
+    Shreya is waiting.
+    </h1>
+    <button onclick="secondYes()" 
+    style="padding:15px 25px;font-size:18px;background:#ff4d6d;color:white;border:none;border-radius:10px;cursor:pointer;">
+    Say YES Again 💘
+    </button>
+    `;
+  }
+});
+
+function secondYes() {
   document.body.innerHTML = `
-  <h1 style="margin-top:200px;color:#d6336c;">
-  I knew it 😌💘<br><br>
-  Best decision of your life.
+  <h1 style="margin-top:100px;">
+  That’s my boy 😌💘<br><br>
+  I love you Naman.<br><br>
+  See you tomorrow, Valentine.
   </h1>
+  <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif"
+  style="margin-top:30px;width:300px;">
   `;
+
+  launchConfetti();
 }
+
+/* Floating Hearts Generator */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}, 500);
+
+/* Confetti Effect */
+function launchConfetti() {
+  for(let i=0; i<100; i++) {
+    const confetti = document.createElement("div");
+    confetti.innerHTML = "💘";
+    confetti.style.position = "fixed";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = "-10px";
+    confetti.style.fontSize = "20px";
+    confetti.style.animation = "fall 3s linear forwards";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
 </script>
+
+<style>
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
 
 </body>
 </html>
