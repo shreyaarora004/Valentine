@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Be My Valentine?</title>
+<style>
+body {
+  background: #ffccd5;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  margin-top: 100px;
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 40px;
+  color: #d6336c;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+}
+
+#yes {
+  background-color: #ff4d6d;
+  color: white;
+  left: 45%;
+  top: 55%;
+}
+
+#no {
+  background-color: gray;
+  color: white;
+  left: 55%;
+  top: 55%;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hey Mister 😌💘</h1>
+<h1>Will You Be My Valentine?</h1>
+
+<button id="yes" onclick="yesClicked()">YES 💘</button>
+<button id="no">NO 😒</button>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function yesClicked() {
+  document.body.innerHTML = `
+  <h1 style="margin-top:200px;color:#d6336c;">
+  I knew it 😌💘<br><br>
+  Best decision of your life.
+  </h1>
+  `;
+}
+</script>
+
+</body>
+</html>
